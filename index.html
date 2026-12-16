@@ -13,7 +13,7 @@
 <link rel="icon" href="data:,">
 
 <link rel="stylesheet" href="style.css?v=3daad2b220">
-<script defer src="game.js?v=5923a95323"></script>
+<script defer src="game.js?v=64d7d49193"></script>
 </head>
 <body data-mode="title">
 <svg id="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -127,7 +127,7 @@
      <div><kbd>F</kbd>終結殘血敵人</div><div><kbd>Esc</kbd>暫停</div>
      <div><kbd>T</kbd>驅魔修行</div><div><kbd>M</kbd>切換靜音</div>
     </div>
-    <p>按 <strong>Esc</strong> 暫停後，可以分別調整音效與配樂音量。聽到一聲清脆的金屬聲時，看準金邊按 <strong>Q</strong> 反擊。連響兩聲則要留意腳下的危險區域。</p>
+    <p>按 <strong>Esc</strong> 暫停後，可以調整音效、配樂和畫面震動。震動調到 0% 即可關閉。聽到一聲清脆的金屬聲時，看準金邊按 <strong>Q</strong> 反擊。連響兩聲則要留意腳下的危險區域。</p>
     <p>攻擊會自動朝向附近敵人。連按兩次輕擊再接重擊，能使出大範圍「迴天斬」。</p>
     <p>用攻擊或符咒留下紅線。當敵人的紅圈亮起金邊，按 <strong>Q</strong> 反擊，觸發「牽煞」引爆所有符印並回血。</p>
     <p>金色靈力條滿時，按 <strong>R</strong> 召喚神將，提升攻擊與防禦 15 秒。每章通關後可以帶著道具前往下一章。</p>
@@ -139,9 +139,10 @@
    <p id="journey" hidden>氣血回滿，保留背包道具，每種至少補足一件。</p>
    <button class="paint" id="continue" hidden>前往寒鴉關</button>
    <button class="paint" id="resume"></button>
-   <div id="levels" role="group" aria-label="音量設定" hidden>
+   <div id="levels" role="group" aria-label="音量與畫面震動" hidden>
     <label>音效 <input id="effectsVolume" type="range" min="0" max="100" value="80"><span></span></label>
     <label>配樂 <input id="musicVolume" type="range" min="0" max="100" value="60"><span></span></label>
+    <label>震動 <input id="shakeStrength" type="range" min="0" max="100" value="70"><span></span></label>
     <small id="mutedHint" hidden>已靜音，按 M 或點右上角喇叭恢復聲音</small>
    </div>
    <button class="plain" id="practice">修行<b class="points"></b></button>
