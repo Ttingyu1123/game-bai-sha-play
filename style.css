@@ -88,6 +88,17 @@ aside button{font-size:17px;width:44px;height:44px;color:#ffe7bc;background:#090
 .scroll .chapter svg{width:45px;height:45px}
 h2{font-family:var(--kai);font-size:clamp(32px,4vw,59px);letter-spacing:.18em;margin:.26em 0 .57em .18em;font-weight:500}
 .scroll button{margin:auto}
+#levels{width:min(100%,320px);margin:16px auto 12px;border-block:1px solid #edc28555;padding:9px 0}
+#levels label{display:grid;grid-template-columns:auto 1fr 3.25em;align-items:center;gap:1em;letter-spacing:.12em}
+#levels input{width:100%;min-width:0;height:30px;accent-color:var(--gold);cursor:pointer;margin:0}
+#levels input:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
+#levels span{color:var(--gold);font:16px Georgia;text-align:right;letter-spacing:0}
+#mutedHint{display:block;margin-top:7px;color:#ffce94}
+@media(max-height:510px){
+  body[data-mode=pause] .chapter{display:none}
+  body[data-mode=pause] h2{margin:0 0 8px}
+  #levels{margin:6px auto;padding:3px 0}
+}
 #help,#result{margin:0 0 22px}
 .keylist{display:grid;grid-template-columns:1fr 1fr;gap:1.2vh 4%;text-align:left}
 .keylist div{display:flex;gap:1em;align-items:center}
