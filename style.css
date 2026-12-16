@@ -93,6 +93,9 @@ h2{font-family:var(--kai);font-size:clamp(32px,4vw,59px);letter-spacing:.18em;ma
 #levels input{width:100%;min-width:0;height:30px;accent-color:var(--gold);cursor:pointer;margin:0}
 #levels input:focus-visible{outline:1px solid var(--gold);outline-offset:2px}
 #levels span{color:var(--gold);font:16px Georgia;text-align:right;letter-spacing:0}
+#combatOptions{display:flex;justify-content:space-between;gap:6px;padding-top:4px}
+#combatOptions label{display:flex;gap:.55em;min-height:34px;cursor:pointer;font-size:clamp(14px,2vw,16px)}
+#combatOptions input{width:17px;height:17px}
 #mutedHint{display:block;margin-top:7px;color:#ffce94}
 @media(max-height:510px){
   body[data-mode=pause] .chapter{display:none}
@@ -108,6 +111,11 @@ kbd{display:inline-block;color:#ffe4b6;border:1px solid #d4ac725c;padding:.18em 
 #help strong{color:#ffc16f}
 #result{letter-spacing:.12em;line-height:2.25}
 #hud{font-weight:600;text-shadow:0 1px 3px #050505,0 0 9px #000}
+#hint,.shortcuts,.level,.inventory,#shade{transition:opacity .16s,box-shadow .2s}
+.finishing #hint,.finishing .shortcuts,.finishing .level{opacity:0}
+.finishing .inventory:not(:hover):not(:focus-within){opacity:.18}
+.finishing #notice{visibility:hidden}
+.finishing #shade{box-shadow:inset 0 3.5vh #060609,inset 0 -3.5vh #060609}
 .status{position:absolute;top:4vh;left:3vw;display:flex;align-items:center;gap:1.32em}
 .crest{width:52px;height:52px;transform:rotate(45deg);border:1px solid #efc775;background:#300c09d6;box-shadow:inset 0 0 0 3px #330e08,inset 0 0 0 4px #cea55e,0 1px 12px #0009}
 .crest div{font:32px/50px var(--kai);transform:rotate(-45deg);text-align:center;color:#ffdf97}

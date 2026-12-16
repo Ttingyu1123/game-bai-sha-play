@@ -12,8 +12,8 @@
 <link rel="preload" href="assets/night.webp?v=4769c05b41" as="image">
 <link rel="icon" href="data:,">
 
-<link rel="stylesheet" href="style.css?v=3daad2b220">
-<script defer src="game.js?v=64d7d49193"></script>
+<link rel="stylesheet" href="style.css?v=3a6c1a321c">
+<script defer src="game.js?v=2947992c26"></script>
 </head>
 <body data-mode="title">
 <svg id="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -121,13 +121,15 @@
     <h3>戰鬥操作</h3>
     <div class="keylist">
      <div><kbd>W A S D</kbd>移動</div><div><kbd>Shift</kbd>按住疾跑</div>
-     <div><kbd>左鍵 / J</kbd>按住連擊</div><div><kbd>右鍵 / K</kbd>重擊收招</div>
+     <div><kbd>左鍵 / J</kbd>按住連擊</div><div><kbd>右鍵 / K</kbd>重擊擊飛</div>
      <div><kbd>Space</kbd>閃避</div><div><kbd>Q</kbd>精準反擊</div>
      <div><kbd>E</kbd>範圍符咒</div><div><kbd>R</kbd>神將附體</div>
      <div><kbd>F</kbd>終結殘血敵人</div><div><kbd>Esc</kbd>暫停</div>
      <div><kbd>T</kbd>驅魔修行</div><div><kbd>M</kbd>切換靜音</div>
     </div>
-    <p>按 <strong>Esc</strong> 暫停後，可以調整音效、配樂和畫面震動。震動調到 0% 即可關閉。聽到一聲清脆的金屬聲時，看準金邊按 <strong>Q</strong> 反擊。連響兩聲則要留意腳下的危險區域。</p>
+    <p>重擊能擊飛一般殭屍，鐵甲屍飛得較低，鎮門煞與首領仍會站穩。先輕擊一次再接重擊，可用「升龍破」把敵人挑得更高。</p>
+    <p>靠近氣血剩 24% 以下的敵人，等「終結」亮起時按 <strong>F</strong>（觸控按「終」），即可發動慢動作終結技，回復 5 點氣血。</p>
+    <p>按 <strong>Esc</strong> 暫停後，可調整音效、配樂和畫面震動，也能分別開關血液噴濺與終結特寫。震動調到 0% 即可關閉。聽到一聲清脆的金屬聲時，看準金邊按 <strong>Q</strong> 反擊。連響兩聲則要留意腳下的危險區域。</p>
     <p>攻擊會自動朝向附近敵人。連按兩次輕擊再接重擊，能使出大範圍「迴天斬」。</p>
     <p>用攻擊或符咒留下紅線。當敵人的紅圈亮起金邊，按 <strong>Q</strong> 反擊，觸發「牽煞」引爆所有符印並回血。</p>
     <p>金色靈力條滿時，按 <strong>R</strong> 召喚神將，提升攻擊與防禦 15 秒。每章通關後可以帶著道具前往下一章。</p>
@@ -139,10 +141,14 @@
    <p id="journey" hidden>氣血回滿，保留背包道具，每種至少補足一件。</p>
    <button class="paint" id="continue" hidden>前往寒鴉關</button>
    <button class="paint" id="resume"></button>
-   <div id="levels" role="group" aria-label="音量與畫面震動" hidden>
+   <div id="levels" role="group" aria-label="音量與戰鬥特效" hidden>
     <label>音效 <input id="effectsVolume" type="range" min="0" max="100" value="80"><span></span></label>
     <label>配樂 <input id="musicVolume" type="range" min="0" max="100" value="60"><span></span></label>
     <label>震動 <input id="shakeStrength" type="range" min="0" max="100" value="70"><span></span></label>
+    <div id="combatOptions">
+     <label><input type="checkbox" id="bloodFx" checked>血液噴濺</label>
+     <label><input type="checkbox" id="finishCam" checked>終結特寫</label>
+    </div>
     <small id="mutedHint" hidden>已靜音，按 M 或點右上角喇叭恢復聲音</small>
    </div>
    <button class="plain" id="practice">修行<b class="points"></b></button>
