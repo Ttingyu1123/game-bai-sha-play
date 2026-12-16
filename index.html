@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#090e13">
+<title>百煞夜行 ｜ 鬼市・寒鴉關・赤焰煉獄</title>
+<meta name="description" content="百煞夜行，一款繁體中文第三人稱 3D 動作遊戲。從鬼市、寒鴉關一路闖進赤焰煉獄。">
+<meta property="og:title" content="百煞夜行 ｜ Night of the Hundred Fiends">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://ttingyu1123.github.io/game-bai-sha-play/assets/night.webp">
+<link rel="preload" href="assets/night.webp?v=4769c05b41" as="image">
+<link rel="icon" href="data:,">
+
+<link rel="stylesheet" href="style.css?v=de115c6415">
+<script defer src="game.js?v=09b73a52f8"></script>
+</head>
+<body data-mode="title">
+<svg id="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="gate" viewBox="0 0 40 40"><path d="M4 31h32M8 28h24M11 26v-9m18 9v-9M7 17h26l4-4c-6 2-12-1-17-5-5 4-11 7-17 5zM14 17v9m12-9v9M10 9c4 1 8-2 10-5 2 3 6 6 10 5M17 21h6v6h-6z"/></symbol>
+ <symbol id="loud" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+ <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9zM16 9l6 6m-6 0 6-6"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M7 4h13v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3h13a3 3 0 0 0 5 2M6 17V6a2 2 0 1 0-4 0v2h4m4 1h6m-6 4h6"/></symbol>
+ <symbol id="mask" viewBox="0 0 24 24"><path d="M4 9 2 3l5 3 5-2 5 2 5-3-2 6v5l-5 6-3 1-3-1-5-6zM7 10l3 1m4 0 3-1M9 16l3-2 3 2"/></symbol>
+ <symbol id="stop" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+</svg>
+<main>
+ <div id="mist"></div>
+ <canvas id="arena" aria-label="鬼市戰場"></canvas>
+ <canvas id="effects"></canvas><div id="shade"></div><div id="flash"></div>
+ <section id="title">
+  <div class="cover"><img id="caldera" alt="" draggable="false"><img id="vista" alt="" draggable="false"></div><canvas id="weather"></canvas>
+  <div class="mast">
+   <nav class="chapters" aria-label="選擇章節">
+    <button id="marketRoute" aria-pressed="true"><i>壹</i>鬼市</button>
+    <button id="passRoute" aria-pressed="false"><i>貳</i>寒鴉關</button>
+    <button id="infernoRoute" aria-pressed="false"><i>參</i>赤焰煉獄</button>
+   </nav>
+   <h1><img src="assets/title.webp?v=770aeefea7" alt="百煞夜行" draggable="false"></h1>
+   <div class="english">NIGHT OF THE HUNDRED FIENDS</div>
+   <div class="choices">
+    <button class="paint" id="start"><b class="diamond"></b><span>踏入鬼市</span><b class="diamond"></b></button>
+    <div class="subnav">
+     <button class="plain" id="training"><svg><use href="#gate"/></svg>修行<b class="points"></b></button>
+     <button class="plain" id="inspect"><svg><use href="#mask"/></svg>角色鑑賞</button>
+     <button class="plain guide"><svg><use href="#book"/></svg>操作指南</button>
+    </div>
+   </div>
+  </div>
+  <div id="record"></div>
+ </section>
+ <section id="showcase" hidden aria-label="角色鑑賞">
+  <button class="plain" id="leave"><svg viewBox="0 0 24 24"><path d="M20 12H3l7-7M3 12l7 7"/></svg>返回</button>
+  <div class="signature">
+   <h2 id="subject" aria-live="polite">驅魔人</h2><span id="galleryStage">鬼市</span>
+   <div class="turn">
+    <button id="prevRole" aria-label="上一位角色" title="上一位角色（Q）"><svg viewBox="0 0 24 24"><path d="M16 4 8 12l8 8"/></svg></button>
+    <button id="nextRole" aria-label="下一位角色" title="下一位角色（E）"><svg viewBox="0 0 24 24"><path d="m8 4 8 8-8 8"/></svg></button>
+   </div>
+  </div>
+  <div class="viewbar">
+   <div class="lens" role="group" aria-label="鏡頭距離">
+    <button id="detail" aria-pressed="false">眉眼</button>
+    <button id="closeup" aria-pressed="true">特寫</button>
+    <button id="outfit" aria-pressed="false">全身</button>
+   </div>
+   <span><svg viewBox="0 0 34 16"><path d="M5 4Q14 0 25 3C37 6 35 14 17 14Q3 14 2 9M4 1l1 3 4 1"/></svg>左右拖曳旋轉</span>
+  </div>
+ </section>
+ <section id="hud" hidden>
+  <div class="status">
+   <div class="crest"><div>敕</div></div>
+   <div class="stats">
+    <div class="hptext">驅魔人 <small id="rank"></small> <span id="health"></span></div>
+    <div class="bar red"><i id="hp"></i></div>
+    <div class="bar gold"><i id="sp"></i></div>
+    <div id="mana"></div>
+   </div>
+  </div>
+  <div class="inventory">
+   <div id="bag" role="group" aria-label="隨身道具"></div>
+   <div id="itemNote" role="status"></div>
+  </div>
+  <div class="level"><div id="wave"></div><div id="left"></div></div>
+  <div id="boss" hidden><span id="bossName"></span><div class="bar red"><i id="bossHP"></i></div></div>
+  <div id="chain" hidden><span id="combo"></span><small>連擊</small><div id="move"></div></div>
+  <div id="notice"></div><div id="levelUp" role="status"></div>
+  <div id="alert" hidden>Q　反擊</div>
+  <div id="hint"></div>
+  <div class="shortcuts">
+    <span><kbd>左鍵</kbd>連擊</span><span><kbd>右鍵</kbd>重擊</span>
+    <span id="evade"><kbd>Space</kbd>閃避</span>
+    <span id="parry"><kbd>Q</kbd>反擊</span>
+    <span id="seal"><kbd>E</kbd><em id="sealText">符咒</em></span>
+    <span id="power"><kbd>R</kbd>附體</span>
+    <span id="finish"><kbd>F</kbd>終結</span>
+  </div>
+  <div id="touch">
+    <div id="pad"><b></b></div>
+    <button data-act="light">攻</button><button data-act="heavy">重</button>
+    <button data-act="counter">反</button><button data-act="dodge">閃</button>
+    <button data-act="seal">符</button><button data-act="spirit">神</button>
+    <button data-act="finish">終</button>
+  </div>
+ </section>
+ <aside>
+   <button id="sound" aria-label="切換音效" title="切換音效（M）"><svg><use href="#loud"/></svg></button>
+   <button id="full" aria-label="切換全螢幕" title="切換全螢幕"><svg><use href="#expand"/></svg></button>
+   <button id="pause" hidden aria-label="暫停" title="暫停（Esc）"><svg><use href="#stop"/></svg></button>
+ </aside>
+ <section id="modal" hidden>
+  <div class="scroll" role="dialog" aria-modal="true" aria-labelledby="heading">
+   <div class="chapter"><svg><use href="#gate"/></svg></div>
+   <h2 id="heading"></h2>
+   <div id="help" hidden>
+    <div class="keylist">
+     <div><kbd>W A S D</kbd>移動</div><div><kbd>Shift</kbd>按住疾跑</div>
+     <div><kbd>左鍵 / J</kbd>按住連擊</div><div><kbd>右鍵 / K</kbd>重擊收招</div>
+     <div><kbd>Space</kbd>閃避</div><div><kbd>Q</kbd>精準反擊</div>
+     <div><kbd>E</kbd>範圍符咒</div><div><kbd>R</kbd>神將附體</div>
+     <div><kbd>F</kbd>終結殘血敵人</div><div><kbd>Esc</kbd>暫停</div>
+    </div>
+    <div id="itemGuide"></div>
+    <p>按數字鍵或點圖示使用。每種開局各一件，最多三件。掉落後自動收進背包。攻防可同時強化，也可與神將附體疊加。</p>
+    <p>攻擊會自動朝向附近敵人。連按兩次輕擊再接重擊，能使出大範圍「迴天斬」。</p>
+    <p>用攻擊或符咒留下紅線。當敵人的紅圈亮起金邊，按 <strong>Q</strong> 反擊，觸發「牽煞」引爆所有符印並回血。</p>
+    <p>金色靈力條滿時，按 <strong>R</strong> 召喚神將，提升攻擊與防禦 15 秒。每章通關後可以帶著道具前往下一章。</p>
+    <p>寒鴉關的藍色冰痕會在 1.8 秒後迸裂。把敵人引進來，再閃出亮線。鬼將不受冰裂傷害，半血後會同時引發縱橫兩道冰裂。</p>
+    <p>赤焰煉獄的「焚心」要閃出圓圈，「火環」則可留在青色圓心。魔君半血後會加快施放。</p>
+    <p>按 <strong>T</strong> 開啟修行，分配技能點與更換武器外觀。修行進度儲存在這台裝置的瀏覽器中。</p>
+   </div>
+   <div id="result" hidden></div>
+   <p id="journey" hidden>氣血回滿，保留背包道具，每種至少補足一件。</p>
+   <button class="paint" id="continue" hidden>前往寒鴉關</button>
+   <button class="paint" id="resume"></button>
+   <button class="plain" id="practice">修行<b class="points"></b></button>
+   <button class="plain guide" id="details">操作指南</button>
+   <button class="plain" id="back">返回主畫面</button>
+  </div>
+ </section>
+ <dialog id="dojo" aria-labelledby="pathTitle">
+  <div class="manual">
+   <header>
+    <h2 id="pathTitle">驅魔修行</h2>
+    <button id="returnPath" class="plain" autofocus>返回 <kbd>Esc</kbd></button>
+   </header>
+   <div id="growth">
+    <strong id="grade"></strong>
+    <div class="meter"><i id="xpFill"></i></div>
+    <span id="xpText"></span>
+    <strong id="spare"></strong>
+   </div>
+   <div id="tree"></div>
+   <div class="lesson"><span id="instruction" role="status"></span><button id="refund">重配技能</button></div>
+   <div class="finishes">
+    <h3>武器外觀</h3>
+    <div id="skins"></div>
+   </div>
+   <p id="saveStatus"></p>
+  </div>
+ </dialog>
+ <div id="loading" hidden>正在開啟鬼門…</div>
+</main>
+<noscript>請啟用 JavaScript 後再開啟遊戲。</noscript>
+</body>
+</html>
