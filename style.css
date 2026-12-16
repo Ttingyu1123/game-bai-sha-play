@@ -114,6 +114,9 @@ kbd{display:inline-block;color:#ffe4b6;border:1px solid #d4ac725c;padding:.18em 
 #hint,.shortcuts,.level,.inventory,#shade{transition:opacity .16s,box-shadow .2s}
 .finishing #hint,.finishing .shortcuts,.finishing .level,.finishing #chain,.finishing #boss{opacity:0}
 .finishing .inventory:not(:hover):not(:focus-within){opacity:.18}
+.finishing.portraitShot .status,.finishing.portraitShot .inventory:not(:hover):not(:focus-within),
+.finishing.portraitShot #hint,.finishing.portraitShot .shortcuts,.finishing.portraitShot .level{opacity:0;transition:none}
+.finishing.portraitShot aside:not(:hover):not(:focus-within){opacity:.28}
 .finishing #notice{visibility:hidden}
 .finishing #shade{box-shadow:inset 0 3.5vh #060609,inset 0 -3.5vh #060609}
 #finishTitle{position:absolute;bottom:5vh;left:50%;transform:translateX(-50%);display:flex;align-items:center;
