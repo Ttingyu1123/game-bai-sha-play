@@ -12,8 +12,8 @@
 <link rel="preload" href="assets/night.webp?v=4769c05b41" as="image">
 <link rel="icon" href="data:,">
 
-<link rel="stylesheet" href="style.css?v=de115c6415">
-<script defer src="game.js?v=09b73a52f8"></script>
+<link rel="stylesheet" href="style.css?v=6ff3f83b06">
+<script defer src="game.js?v=b2cec30e86"></script>
 </head>
 <body data-mode="title">
 <svg id="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -114,6 +114,11 @@
    <div class="chapter"><svg><use href="#gate"/></svg></div>
    <h2 id="heading"></h2>
    <div id="help" hidden>
+    <h3>隨身道具</h3>
+    <p id="itemKeys">戰鬥中按對應的數字鍵，<span>或點左上角血條下方的道具圖示。</span></p>
+    <div id="itemGuide"></div>
+    <p>開局每種各一件，掉落後自動拾取，每種最多三件。滿血時不會消耗葫蘆。強攻、護體與神將附體可同時生效，重按生效中的道具不會扣庫存。</p>
+    <h3>戰鬥操作</h3>
     <div class="keylist">
      <div><kbd>W A S D</kbd>移動</div><div><kbd>Shift</kbd>按住疾跑</div>
      <div><kbd>左鍵 / J</kbd>按住連擊</div><div><kbd>右鍵 / K</kbd>重擊收招</div>
@@ -121,8 +126,6 @@
      <div><kbd>E</kbd>範圍符咒</div><div><kbd>R</kbd>神將附體</div>
      <div><kbd>F</kbd>終結殘血敵人</div><div><kbd>Esc</kbd>暫停</div>
     </div>
-    <div id="itemGuide"></div>
-    <p>按數字鍵或點圖示使用。每種開局各一件，最多三件。掉落後自動收進背包。攻防可同時強化，也可與神將附體疊加。</p>
     <p>攻擊會自動朝向附近敵人。連按兩次輕擊再接重擊，能使出大範圍「迴天斬」。</p>
     <p>用攻擊或符咒留下紅線。當敵人的紅圈亮起金邊，按 <strong>Q</strong> 反擊，觸發「牽煞」引爆所有符印並回血。</p>
     <p>金色靈力條滿時，按 <strong>R</strong> 召喚神將，提升攻擊與防禦 15 秒。每章通關後可以帶著道具前往下一章。</p>
