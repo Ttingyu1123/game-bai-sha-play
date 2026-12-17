@@ -68,9 +68,10 @@ body[data-mode=showcase] #effects,body[data-mode=showcase] #flash{display:none}
 #showcase{pointer-events:none;background:linear-gradient(0deg,#02060ba6,transparent 18%);text-shadow:0 2px 7px black}
 #showcase button{pointer-events:auto}
 #leave{position:absolute;top:4vh;left:2.5vw}
-#previewBoss{position:absolute;top:4vh;left:50%;translate:-50% 0;font-size:clamp(15px,2.1vmin,21px);
+.replays{position:absolute;top:4vh;left:50%;translate:-50% 0;display:flex;gap:1vw}
+.replays button{font-size:clamp(15px,2.1vmin,21px);
  padding:.54em 1.1em;border-block:1px solid #edc2857d;color:#ffdfa5;background:linear-gradient(90deg,transparent,#0b0c12b0,transparent);white-space:nowrap}
-#previewBoss svg{width:1em;fill:#edc2853b}
+.replays svg{width:1em;fill:#edc2853b}
 .signature{position:absolute;left:12vw;top:46%;transform:translateY(-50%);display:grid;justify-items:center;gap:2vh}
 .turn{display:flex;gap:9px;margin-top:1.2vh}
 .turn button{height:40px;width:42px;color:#f5d19b;border:1px solid #c8a07177;background:#0b151d99;border-radius:50%}
@@ -127,14 +128,19 @@ kbd{display:inline-block;color:#ffe4b6;border:1px solid #d4ac725c;padding:.18em 
 #bossLine{position:absolute;bottom:10%;width:100%;text-align:center;color:#fff6db;font:600 clamp(18px,3.6vh,40px)/1.5 var(--serif);
  letter-spacing:.14em;text-shadow:0 1px 2px #000,0 0 6px #000,0 0 12px #000}
 #skipBoss{pointer-events:auto;position:absolute;bottom:6vh;right:3vw;color:#ffe5bd;font:500 clamp(14px,1.85vh,21px) var(--serif);padding:.5em .8em;letter-spacing:.12em}
+#bossLine:before{display:block;content:attr(data-speaker);color:var(--accent);font-size:.71em;letter-spacing:.24em;margin-bottom:.21em}
+#bossLine[data-speaker=驅魔人]:before{color:#ffe6a7}
 #skipBoss svg{width:1em}
+@media(max-width:740px){
+ .replays{top:calc(3vh + 44px)}
+ .replays button{font-size:15px;padding:.6em}
+}
 @media(max-aspect-ratio:1/1){
- #bossCard{top:69%;left:0;width:100%;text-align:center}
+ #bossCard{top:65%;left:0;width:100%;text-align:center}
  #bossCard span{justify-content:center}
  #bossCard span:after{content:"";width:2.8em;height:1px;background:currentColor}
  #bossCard b{font-size:clamp(37px,11vw,68px)}
  #bossLine{bottom:13%;font-size:clamp(16px,4.6vw,28px);letter-spacing:.06em}
- #previewBoss{top:2vh;font-size:14px;padding:.7em .4em}
 }
 @media(pointer:coarse),(max-width:740px){#skipBoss kbd{display:none}}
 #hint,.shortcuts,.level,.inventory,#shade{transition:opacity .16s,box-shadow .2s}
