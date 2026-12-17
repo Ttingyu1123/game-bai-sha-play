@@ -12,8 +12,8 @@
 <link rel="preload" href="assets/night.webp?v=4769c05b41" as="image">
 <link rel="icon" href="data:,">
 
-<link rel="stylesheet" href="style.css?v=721b107804">
-<script defer src="game.js?v=1b7f8edbe4"></script>
+<link rel="stylesheet" href="style.css?v=e4b4f329ed">
+<script defer src="game.js?v=944e22ee50"></script>
 </head>
 <body data-mode="title">
 <svg id="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -85,6 +85,7 @@
   <div class="level"><div id="wave"></div><div id="left"></div></div>
   <div id="boss" hidden><span id="bossName"></span><div class="bar red"><i id="bossHP"></i></div></div>
   <div id="chain" hidden><span id="combo"></span><small>連擊</small><div id="move"></div></div>
+  <div id="finishLine" hidden></div>
   <div id="finishTitle" hidden><i aria-hidden="true">絕</i><b id="finishName"></b></div>
   <div id="notice"></div><div id="levelUp" role="status"></div>
   <div id="alert" hidden>Q　反擊</div>
@@ -132,7 +133,7 @@
     <p>靠近氣血剩 24% 以下的敵人，等「終結」亮起時按 <strong>F</strong>（觸控按「終」），即可發動慢動作終結技，回復 5 點氣血。</p>
     <p>一般終結技會依序使出「掠影斬」、「逆月斬」和「落星斬」。首領可終結時會優先鎖定，按同一鍵即可發動專屬招式。</p>
     <p>終結特寫從眼神切到出招與收刀。想看完整收刀，先放開方向和攻擊鍵。收刀尾段隨時可移動、閃避或接下一招。遇到攻擊預警，鏡頭會提前拉回戰場。</p>
-    <p>按 <strong>Esc</strong> 暫停後，可調整音效、配樂和畫面震動，也能分別開關血液噴濺與終結特寫。震動調到 0% 即可關閉。聽到一聲清脆的金屬聲時，看準金邊按 <strong>Q</strong> 反擊。連響兩聲則要留意腳下的危險區域。</p>
+    <p>按 <strong>Esc</strong> 暫停後，可分別調整音效、配樂、主角語音與畫面震動，也能開關血液噴濺與終結特寫。語音調到 0% 仍會顯示台詞。聽到一聲清脆的金屬聲時，看準金邊按 <strong>Q</strong> 反擊。連響兩聲則要留意腳下的危險區域。</p>
     <p>攻擊會自動朝向附近敵人。連按兩次輕擊再接重擊，能使出大範圍「迴天斬」。</p>
     <p>用攻擊或符咒留下紅線。當敵人的紅圈亮起金邊，按 <strong>Q</strong> 反擊，觸發「牽煞」引爆所有符印並回血。</p>
     <p>金色靈力條滿時，按 <strong>R</strong> 召喚神將，提升攻擊與防禦 15 秒。每章通關後可以帶著道具前往下一章。</p>
@@ -147,6 +148,7 @@
    <div id="levels" role="group" aria-label="音量與戰鬥特效" hidden>
     <label>音效 <input id="effectsVolume" type="range" min="0" max="100" value="80"><span></span></label>
     <label>配樂 <input id="musicVolume" type="range" min="0" max="100" value="60"><span></span></label>
+    <label>語音 <input id="dialogueVolume" type="range" min="0" max="100" value="90"><span></span></label>
     <label>震動 <input id="shakeStrength" type="range" min="0" max="100" value="70"><span></span></label>
     <div id="combatOptions">
      <label><input type="checkbox" id="bloodFx" checked>血液噴濺</label>
