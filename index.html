@@ -12,8 +12,8 @@
 <link rel="preload" href="assets/night.webp?v=4769c05b41" as="image">
 <link rel="icon" href="data:,">
 
-<link rel="stylesheet" href="style.css?v=add3500182">
-<script defer src="game.js?v=1daaeb954e"></script>
+<link rel="stylesheet" href="style.css?v=eeaa70b65a">
+<script defer src="game.js?v=64aeea0557"></script>
 </head>
 <body data-mode="title">
 <svg id="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -54,6 +54,7 @@
   <div class="replays">
    <button id="previewBoss" class="plain"><svg viewBox="0 0 24 24"><path d="M6 4L19 12 6 20Z"/></svg>開戰對話</button>
    <button id="previewRage" class="plain"><svg viewBox="0 0 24 24"><path d="M6 4L19 12 6 20Z"/></svg>二階變身</button>
+   <button id="trial" class="plain"><svg viewBox="0 0 24 24"><path d="m4 3 3 1 13 16m-5-2 4-4M20 3l-3 1L4 20m5-2-4-4"/></svg>二階試煉</button>
   </div>
   <button class="plain" id="leave"><svg viewBox="0 0 24 24"><path d="M20 12H3l7-7M3 12l7 7"/></svg>返回</button>
   <div class="signature">
@@ -92,7 +93,10 @@
    <div id="itemNote" role="status"></div>
   </div>
   <div class="level"><div id="wave"></div><div id="left"></div></div>
-  <div id="boss" hidden><span id="bossName"></span><div class="bar red"><i id="bossHP"></i></div></div>
+  <div id="boss" hidden>
+   <span id="bossName"></span><div class="bar red"><i id="bossHP"></i></div>
+   <div id="incantation" hidden><b id="technique"></b><span id="avoid"></span><i id="charge"></i></div>
+  </div>
   <div id="chain" hidden><span id="combo"></span><small>連擊</small><div id="move"></div></div>
   <div id="finishLine" hidden></div>
   <div id="finishTitle" hidden><i aria-hidden="true">絕</i><b id="finishName"></b></div>
@@ -143,6 +147,8 @@
     <p>一般終結技會依序使出「掠影斬」、「逆月斬」和「落星斬」。首領可終結時會優先鎖定，按同一鍵即可發動專屬招式。</p>
     <p>終結特寫從眼神切到出招與收刀。想看完整收刀，先放開方向和攻擊鍵。收刀尾段隨時可移動、閃避或接下一招。遇到攻擊預警，鏡頭會提前拉回戰場。</p>
     <p>首領登場時會與驅魔人對話，血量降至一半時會變身。過場會暫停戰鬥與道具倒數，按 <strong>空白鍵</strong> 或點「略過」即可繼續。選好章節後，可在「角色鑑賞」重播「開戰對話」和「二階變身」。</p>
+    <p>變身後，首領血條下會出現招式與閃避方向。亮線蓄滿時打中發光區域，這些招式無法反擊。八門百鬼陣往直線跑，萬仞冰獄連躲兩排冰牆，日蝕焚天先出火圈再回到青色圓心。</p>
+    <p>「角色鑑賞」的「二階試煉」可直接單挑半血首領。試煉不計修行經驗、最高連擊與通關。</p>
     <p>按 <strong>Esc</strong> 暫停後，可分別調整音效、配樂、角色語音與畫面震動，也能開關血液噴濺與終結特寫。語音調到 0% 仍會顯示台詞。聽到一聲清脆的金屬聲時，看準金邊按 <strong>Q</strong> 反擊。連響兩聲則要留意腳下的危險區域。</p>
     <p>攻擊會自動朝向附近敵人。連按兩次輕擊再接重擊，能使出大範圍「迴天斬」。</p>
     <p>用攻擊或符咒留下紅線。當敵人的紅圈亮起金邊，按 <strong>Q</strong> 反擊，觸發「牽煞」引爆所有符印並回血。</p>

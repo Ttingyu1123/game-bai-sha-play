@@ -72,6 +72,7 @@ body[data-mode=showcase] #effects,body[data-mode=showcase] #flash{display:none}
 .replays button{font-size:clamp(15px,2.1vmin,21px);
  padding:.54em 1.1em;border-block:1px solid #edc2857d;color:#ffdfa5;background:linear-gradient(90deg,transparent,#0b0c12b0,transparent);white-space:nowrap}
 .replays svg{width:1em;fill:#edc2853b}
+#trial{color:#fff4e4;background:linear-gradient(90deg,transparent,#8d281ccc,transparent)}
 .signature{position:absolute;left:12vw;top:46%;transform:translateY(-50%);display:grid;justify-items:center;gap:2vh}
 .turn{display:flex;gap:9px;margin-top:1.2vh}
 .turn button{height:40px;width:42px;color:#f5d19b;border:1px solid #c8a07177;background:#0b151d99;border-radius:50%}
@@ -131,9 +132,9 @@ kbd{display:inline-block;color:#ffe4b6;border:1px solid #d4ac725c;padding:.18em 
 #bossLine:before{display:block;content:attr(data-speaker);color:var(--accent);font-size:.71em;letter-spacing:.24em;margin-bottom:.21em}
 #bossLine[data-speaker=驅魔人]:before{color:#ffe6a7}
 #skipBoss svg{width:1em}
-@media(max-width:740px){
- .replays{top:calc(3vh + 44px)}
- .replays button{font-size:15px;padding:.6em}
+@media(max-width:920px){
+ .replays{top:calc(3vh + 48px)}
+ .replays button{font-size:clamp(12px,3.65vw,15px);padding:.58em .44em;letter-spacing:.07em}
 }
 @media(max-aspect-ratio:1/1){
  #bossCard{top:65%;left:0;width:100%;text-align:center}
@@ -192,6 +193,18 @@ body:not(.finishing) #finishLine{bottom:17vh}
 #left{font-size:14px;margin-top:.32em;color:#f3c794}
 #boss{top:max(12.25vh,73px);width:31vw;color:#ffe8bd;letter-spacing:.3em}
 #boss .bar{margin-top:5px;height:12px}
+#incantation{position:relative;display:grid;justify-items:center;gap:.15em;padding:.4em 0 .62em;
+ width:max(100%,19em);left:50%;transform:translateX(-50%);color:#ffe1a2;letter-spacing:.1em;
+ font-size:clamp(13px,1.88vh,21px);white-space:nowrap;text-shadow:0 1px 4px #000;
+ background:linear-gradient(90deg,transparent,#0a080cc9 24% 76%,transparent)}
+#incantation.ultimate{background:linear-gradient(90deg,transparent,#400c16e0 24% 76%,transparent)}
+#incantation b{font:600 1.25em/1.25 var(--kai);letter-spacing:.12em}
+#incantation span{font-family:var(--serif);color:#cbffed}
+#incantation.exposed span{color:#ffddba}
+#incantation i{position:absolute;bottom:0;left:13%;width:74%;height:3px;
+ background:linear-gradient(90deg,transparent,currentColor 4% 96%,transparent);box-shadow:0 0 7px currentColor}
+#incantation.exposed i{color:#ff7755}
+@media(max-height:520px){#incantation{font-size:12px;padding-top:.2em}}
 #chain{position:absolute;right:4.6vw;top:23vh;text-align:right;color:#ffd696;font-family:var(--kai);font-size:28px;transform:skewX(-8deg)}
 #combo{font:italic 76px/1 Georgia;margin-right:.14em;color:#fff3d2}
 #move{font-size:23px;color:#ffce71}
@@ -335,6 +348,10 @@ body:not(.finishing) #finishLine{bottom:17vh}
 }
 @media(min-width:1170px){
   #boss{top:4.4vh;width:min(29vw,475px)}
+}
+@media(min-width:890px) and (max-width:1169px){
+  #boss{top:3.8vh;width:26vw}
+  body:has(#boss:not([hidden])) .level{right:2.7vw;top:calc(4vh + 49px)}
 }
 
 /* Chapter three and the character menu */
